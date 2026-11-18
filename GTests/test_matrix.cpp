@@ -301,11 +301,11 @@ TEST(ClassMatrix, can_do_scalar_division_assignment) {
     EXPECT_DOUBLE_EQ(m[2][2], 4.0);
 }
 
-TEST(ClassMatrix, division_throws_when_zero) {
+TEST(ClassMatrix, can_throw_when_division_by_zero) {
     Matrix<double> m({ { 1.0, 2.0 } });
 
-    EXPECT_THROW(m / 0.0, std::invalid_argument);
-    EXPECT_THROW(m /= 0.0, std::invalid_argument);
+    EXPECT_THROW(m / 0.0, std::logic_error);
+    EXPECT_THROW(m /= 0.0, std::logic_error);
 }
 
 TEST(ClassMatrix, can_divide_empty) {
@@ -373,7 +373,7 @@ TEST(ClassMatrix, can_do_addition_assignment_and_subtraction_assignment) {
     EXPECT_EQ(A, expected_inplace_sub);
 }
 
-TEST(ClassMatrix, add_and_subtract_throws_when_wrong_dimensions) {
+TEST(ClassMatrix, can_throw_add_and_subtract_when_wrong_dimensions) {
     Matrix<double> A(2, 2);
     Matrix<double> B(3, 3);
 

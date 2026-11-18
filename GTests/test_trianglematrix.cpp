@@ -40,7 +40,7 @@ TEST(ClassTriangleMatrix, can_create_with_constructor_by_init_list) {
     EXPECT_EQ(matrix[3][3], 9);
 }
 
-TEST(ClassTriangleMatrix, throw_when_init_list_has_elements_below_diagonal) {
+TEST(ClassTriangleMatrix, can_throw_when_init_list_has_elements_below_diagonal) {
     EXPECT_THROW(TriangleMatrix<double> matrix({
         {1, 2, 3},
         {7, 5, 6},
@@ -67,9 +67,9 @@ TEST(ClassTriangleMatrix, can_create_with_copy_constructor_and_compare) {
 
 TEST(ClassTriangleMatrix, can_create_from_ordinary_matrix) {
     Matrix<double> ord_matrix({
-        {5, 6, 7},
-        {0, 8, 9},
-        {0, 0, 1}
+        {3, 4, 5},
+        {0, 1, 2},
+        {0, 0, 9}
         });
     TriangleMatrix<double> tri_matrix(ord_matrix);
     size_t size = 3;
@@ -78,13 +78,18 @@ TEST(ClassTriangleMatrix, can_create_from_ordinary_matrix) {
         EXPECT_EQ(tri_matrix[i].get_size(), size - i + 1);
     }
     EXPECT_EQ(tri_matrix.getN(), 3);
-    EXPECT_EQ(tri_matrix[1][1], 5);
-    EXPECT_EQ(tri_matrix[2][2], 8);
-    EXPECT_EQ(tri_matrix[3][3], 1);
+    EXPECT_EQ(tri_matrix[1][1], 3);
+    EXPECT_EQ(tri_matrix[1][2], 4);
+    EXPECT_EQ(tri_matrix[1][3], 5);
+    EXPECT_EQ(tri_matrix[2][1], 0);
+    EXPECT_EQ(tri_matrix[2][2], 1);
+    EXPECT_EQ(tri_matrix[2][3], 2);
     EXPECT_EQ(tri_matrix[3][1], 0);
+    EXPECT_EQ(tri_matrix[3][2], 0);
+    EXPECT_EQ(tri_matrix[3][3], 9);
 }
 
-TEST(ClassTriangleMatrix, can_calculate_determinant) {
+TEST(ClassTriangleMatrix, can_calculate_determinant_with_normal) {
     TriangleMatrix<double> matrix({
         {2, 4, 6},
         {0, 5, 1},
@@ -92,7 +97,9 @@ TEST(ClassTriangleMatrix, can_calculate_determinant) {
         });
 
     EXPECT_DOUBLE_EQ(matrix.getDeterminant(), 30);
+}
 
+TEST(ClassTriangleMatrix, can_calculate_determinant_with_empty) {
     TriangleMatrix<double> empty_matrix;
 
     EXPECT_DOUBLE_EQ(empty_matrix.getDeterminant(), 0);
@@ -123,7 +130,7 @@ TEST(ClassTriangleMatrix, can_multiply_triangle_matrices) {
     EXPECT_EQ(result, expected);
 }
 
-TEST(ClassTriangleMatrix, throws_when_multiply_with_wrong_dimensions) {
+TEST(ClassTriangleMatrix, can_throw_when_multiply_with_wrong_dimensions) {
     TriangleMatrix<double> A(3);
     TriangleMatrix<double> B(4);
 
@@ -385,11 +392,11 @@ TEST(ClassTriangleMatrix, can_do_scalar_division_assignment) {
     }
 }
 
-TEST(ClassTriangleMatrix, division_throws_when_zero) {
+TEST(ClassTriangleMatrix, can_throw_when_division_by_zero) {
     TriangleMatrix<double> tm({ { 1.0, 2.0 }, { 0.0, 3.0 } });
 
-    EXPECT_THROW(tm / 0.0, std::invalid_argument);
-    EXPECT_THROW(tm /= 0.0, std::invalid_argument);
+    EXPECT_THROW(tm / 0.0, std::logic_error);
+    EXPECT_THROW(tm /= 0.0, std::logic_error);
 }
 
 TEST(ClassTriangleMatrix, can_divide_empty) {
@@ -466,7 +473,7 @@ TEST(ClassTriangleMatrix, can_do_addition_assignment_and_subtraction_assignment)
     }
 }
 
-TEST(ClassTriangleMatrix, add_and_subtract_throws_when_wrong_dimensions) {
+TEST(ClassTriangleMatrix, can_throw_add_and_subtract_when_wrong_dimensions) {
     TriangleMatrix<double> A(2);
     TriangleMatrix<double> B(3);
 

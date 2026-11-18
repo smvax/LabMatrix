@@ -1,5 +1,4 @@
 #pragma once
-#include "mathvector.h"
 #include "matrix.h"
 
 template <typename vector_type>
@@ -16,24 +15,25 @@ class TriangleMatrix : public MathVector<MathVector<vector_type>> {
   inline size_t getN() const noexcept;
   vector_type getDeterminant() const noexcept;
 
+  using MathVector<MathVector<vector_type>>::operator*=;
+  // ^ to unhide base scalar operators
+  TriangleMatrix<vector_type> operator*(double) const noexcept;
+
   TriangleMatrix<vector_type> operator*(
       const TriangleMatrix<vector_type>&) const;
   TriangleMatrix<vector_type>& operator*=(const TriangleMatrix<vector_type>&);
-  // ops +, -, *(скал), /(скал), *=(скал), /=(скал), +=, -=, ==, != унаследуютс€ сами
+  // ops +, -, *(sc), /(sc), *=(sc), /=(sc), +=, -=, ==, !=, *(sc, mv) auto inherited
 };
 
 template <typename vector_type>
 std::ostream& operator<<(std::ostream&, const TriangleMatrix<vector_type>&);
-template <typename vector_type>
-inline TriangleMatrix<vector_type> operator*(
-    double, const TriangleMatrix<vector_type>&);
 
 template <typename vector_type>
 inline size_t TriangleMatrix<vector_type>::getN() const noexcept {
   return this->MathVector<MathVector<vector_type>>::get_size();
 }
 
-//=======–≈јЋ»«ј÷»я=======
+// ======= REALISATION =======
 
 template <typename vector_type>
 TriangleMatrix<vector_type>::TriangleMatrix()
@@ -45,11 +45,13 @@ TriangleMatrix<vector_type>::TriangleMatrix(size_t N)
   for (size_t i = 1; i <= N; ++i) {
     MathVector<vector_type> row;
     for (size_t j = i; j <= N; ++j) {
-      static_cast<Vector<vector_type>&>(row).push_back(vector_type(0));
+      row.push_back(vector_type(0));
     }
+    row.shrink_to_fit();
     row.set_start_index(i);
     this->push_back(row);
   }
+  this->shrink_to_fit();
 }
 template <typename vector_type>
 TriangleMatrix<vector_type>::TriangleMatrix(const Matrix<vector_type>& other)
@@ -58,25 +60,29 @@ TriangleMatrix<vector_type>::TriangleMatrix(const Matrix<vector_type>& other)
   for (size_t i = 1; i <= N; ++i) {
     MathVector<vector_type> row;
     for (size_t j = i; j <= N; ++j) {
-      static_cast<Vector<vector_type>&>(row).push_back(other[i][j]);
+      row.push_back(other[i][j]);
     }
+    row.shrink_to_fit();
     row.set_start_index(i);
     this->push_back(row);
   }
+  this->shrink_to_fit();
 }
 template <typename vector_type>
 TriangleMatrix<vector_type>::TriangleMatrix(
     const MathVector<MathVector<vector_type>>& other)
     : MathVector<MathVector<vector_type>>() {
-  size_t N = other.getN();
+  size_t N = other.get_size();
   for (size_t i = 1; i <= N; ++i) {
     MathVector<vector_type> row;
     for (size_t j = i; j <= N; ++j) {
-      static_cast<Vector<vector_type>&>(row).push_back(other[i][j]);
+      row.push_back(other[i][j]);
     }
+    row.shrink_to_fit();
     row.set_start_index(i);
     this->push_back(row);
   }
+  this->shrink_to_fit();
 }
 template <typename vector_type>
 TriangleMatrix<vector_type>::TriangleMatrix(
@@ -103,6 +109,7 @@ TriangleMatrix<vector_type>::TriangleMatrix(
     this->push_back(row);
     current_row++;
   }
+  this->shrink_to_fit();
 }
 
 template <typename vector_type>
@@ -120,6 +127,14 @@ vector_type TriangleMatrix<vector_type>::getDeterminant() const noexcept {
   for (size_t i = 2; i <= N; ++i) {
     res *= (*this)[i][i];
   }
+  return res;
+}
+
+template <typename vector_type>
+TriangleMatrix<vector_type> TriangleMatrix<vector_type>::operator*(
+    double scalar) const noexcept {
+  TriangleMatrix<vector_type> res(*this);
+  res *= scalar;  // Reuse inherited *=
   return res;
 }
 
@@ -168,9 +183,4 @@ std::ostream& operator<<(std::ostream& out,
     out << "]\n";
   }
   return out;
-}
-template <typename vector_type>
-inline TriangleMatrix<vector_type> operator*(
-    double scalar, const TriangleMatrix<vector_type>& tm) {
-  return tm * scalar;
 }

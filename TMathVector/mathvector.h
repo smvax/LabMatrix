@@ -4,7 +4,7 @@
 
 template <typename vector_type>
 class MathVector : public Vector<vector_type> {
-  size_t _start_index = 1;  // дл€ TriangleMatrix, по умолчанию всегда 1
+  size_t _start_index = 1;  // For TriangleMatrix, default 1
  public:
   MathVector();
   MathVector(const vector_type* data, size_t size);
@@ -39,7 +39,7 @@ inline size_t MathVector<vector_type>::get_size() const noexcept {
   return this->Vector<vector_type>::get_size();
 }
 
-// сеттер и геттер дл€ треугольных матриц:
+// Setter and getter for triangle matrices
 template <typename vector_type>
 inline void MathVector<vector_type>::set_start_index(
     size_t new_start_index) noexcept {
@@ -58,7 +58,7 @@ template <typename vector_type>
 inline MathVector<vector_type> operator*(double,
                                          const MathVector<vector_type>&);
 
-//============–≈јЋ»«ј÷»я=============
+// ============ REALISATION =============
 template <typename vector_type>
 MathVector<vector_type>::MathVector() : Vector<vector_type>() {
   this->shrink_to_fit();
@@ -77,7 +77,7 @@ MathVector<typename vector_type>::MathVector(
 template <typename vector_type>
 MathVector<vector_type>::MathVector(const MathVector& other)
     : Vector<vector_type>(other) {
-  this->_start_index = other._start_index;  // дл€ треугольной
+  this->_start_index = other._start_index;  // For triangle one
   this->shrink_to_fit();
 }
 template <typename vector_type>
@@ -91,7 +91,7 @@ MathVector<vector_type>& MathVector<vector_type>::operator=(
     const MathVector<vector_type>& other) {
   if (this != &other) {
     this->Vector<vector_type>::operator=(other);
-    this->_start_index = other._start_index;  // дл€ треугольной
+    this->_start_index = other._start_index;  // For triangle one
   }
   return (*this);
 }
@@ -125,14 +125,14 @@ template <typename vector_type>
 MathVector<vector_type> MathVector<vector_type>::operator+(
     const MathVector<vector_type>& other) const {
   MathVector<vector_type> mv_summ(*this);
-  mv_summ += other;  //<--- operator+=
+  mv_summ += other;  // <--- operator+=
   return (mv_summ);
 }
 template <typename vector_type>
 MathVector<vector_type> MathVector<vector_type>::operator-(
     const MathVector<vector_type>& other) const {
   MathVector<vector_type> mv_diff(*this);
-  mv_diff -= other;  //<--- operator-=
+  mv_diff -= other;  // <--- operator-=
   return (mv_diff);
 }
 template <typename vector_type>
@@ -154,7 +154,7 @@ bool MathVector<vector_type>::operator==(
 template <typename vector_type>
 bool MathVector<vector_type>::operator!=(
     const MathVector<vector_type>& other) const noexcept {
-  return !((*this) == other);  //<--- operator==
+  return !((*this) == other);  // <--- operator==
 }
 template <typename vector_type>
 double MathVector<vector_type>::operator*(const MathVector& other) const {
@@ -172,7 +172,8 @@ template <typename vector_type>
 MathVector<vector_type>& MathVector<vector_type>::operator*=(
     double scalar) noexcept {
   size_t size = this->get_size();
-  for (size_t i = 1; i <= size; ++i) {
+  size_t start = this->get_start_index();
+  for (size_t i = start; i < start + size; ++i) {
     (*this)[i] *= scalar;
   }
   return *this;
@@ -181,7 +182,7 @@ template <typename vector_type>
 MathVector<vector_type> MathVector<vector_type>::operator*(
     double scalar) const noexcept {
   MathVector<vector_type> mv_res(*this);
-  mv_res *= scalar;  //<--- operator*=
+  mv_res *= scalar;  // <--- operator*=
   return mv_res;
 }
 template <typename vector_type>
@@ -190,7 +191,8 @@ MathVector<vector_type>& MathVector<vector_type>::operator/=(double scalar) {
     throw std::logic_error("ERROR: Division by zero!");
   }
   size_t size = this->get_size();
-  for (size_t i = 1; i <= size; ++i) {
+  size_t start = this->get_start_index();
+  for (size_t i = start; i < start + size; ++i) {
     (*this)[i] /= scalar;
   }
   return *this;
@@ -199,7 +201,7 @@ template <typename vector_type>
 MathVector<vector_type> MathVector<vector_type>::operator/(
     double scalar) const {
   MathVector<vector_type> mv_res(*this);
-  mv_res /= scalar;  //<--- operator/=
+  mv_res /= scalar;  // <--- operator/=
   return mv_res;
 }
 
@@ -220,15 +222,15 @@ std::istream& operator>>(std::istream& in, MathVector<vector_type>& mv) {
 template <typename vector_type>
 const vector_type MathVector<vector_type>::operator[](size_t i) const noexcept {
   if (i < _start_index || i >= _start_index + this->get_size()) {
-    return vector_type(0);  // дл€ треугольной
+    return vector_type(0);  // For triangle one
   }
   return this->Vector<vector_type>::operator[](i - _start_index);
 }
 template <typename vector_type>
 vector_type& MathVector<vector_type>::operator[](size_t i) noexcept {
   if (i < _start_index || i >= _start_index + this->get_size()) {
-    // дл€ треугольной (игнорируем запись ниже диагонали болванкой)
-    static vector_type dummy_sink = vector_type(0);
+    // Ignore when triangle one \/
+    static vector_type dummy_sink;  // Static for avoiding dangling ref
     dummy_sink = vector_type(0);
     return dummy_sink;
   }
@@ -239,13 +241,3 @@ inline MathVector<vector_type> operator*(double scalar,
                                          const MathVector<vector_type>& mv) {
   return mv * scalar;
 }
-
-//// инстанцирование шаблона (генераци€ объектного файла под определенный тд):
-// template class MathVector<double>;
-////template class Vector<MathVector<double>>;
-// template std::ostream& operator<<(std::ostream& out, const
-// MathVector<double>& mv); template std::istream& operator>>(std::istream& in,
-// MathVector<double>& mv);
-////template std::ostream& operator<<(std::ostream& out, const
-/// MathVector<MathVector<double>>& mv); /template std::istream&
-/// operator>>(std::istream& in, MathVector<MathVector<double>>& mv);

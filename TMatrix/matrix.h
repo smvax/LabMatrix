@@ -14,9 +14,13 @@ class Matrix : public MathVector<MathVector<vector_type>> {
   inline size_t getM() const noexcept;
   Matrix<vector_type> Transposition() const noexcept;
 
+  using MathVector<MathVector<vector_type>>::operator*=;
+  // ^ to unhide base scalar operators
+  Matrix<vector_type> operator*(double) const noexcept;
+
   Matrix<vector_type> operator*(const Matrix<vector_type>&) const;
   Matrix<vector_type>& operator*=(const Matrix<vector_type>&);
-  // ops +, -, *(скал), /(скал), *=(скал), /=(скал), +=, -=, ==, != наследуютс€ сами
+  // ops +, -, *(sc), /(sc), *=(sc), /=(sc), +=, -=, ==, !=, *(sc, mv) are inherited
 };
 
 template <typename vector_type>
@@ -32,12 +36,9 @@ inline size_t Matrix<vector_type>::getM() const noexcept {
 }
 
 template <typename vector_type>
-inline Matrix<vector_type> operator*(double scalar,
-                                     const Matrix<vector_type>& matrix);
-template <typename vector_type>
 std::ostream& operator<<(std::ostream&, const Matrix<vector_type>&);
 
-//========= –≈јЋ»«ј÷»я ==========
+// ========= REALISATION ==========
 
 template <typename vector_type>
 Matrix<vector_type>::Matrix() : MathVector<MathVector<vector_type>>() {}
@@ -45,12 +46,13 @@ template <typename vector_type>
 Matrix<vector_type>::Matrix(size_t N, size_t M)
     : MathVector<MathVector<vector_type>>() {
   for (size_t i = 1; i <= N; ++i) {
-    MathVector<vector_type> row;  // сам инициализируетс€ старт индексом 1
+    MathVector<vector_type> row;  // Self inits with start_index = 1
     for (size_t j = 1; j <= M; ++j) {
       static_cast<Vector<vector_type>&>(row).push_back(vector_type(0));
     }
     this->push_back(row);
   }
+  this->shrink_to_fit();
 }
 template <typename vector_type>
 Matrix<vector_type>::Matrix(
@@ -58,9 +60,10 @@ Matrix<vector_type>::Matrix(
     : MathVector<MathVector<vector_type>>() {
   for (std::initializer_list<vector_type> row_list : list) {
     MathVector<vector_type> row(
-        row_list);  // сам инициализируетс€ старт индексом 1
+        row_list);  // Self inits with start_index = 1
     this->push_back(row);
   }
+  this->shrink_to_fit();
 }
 template <typename vector_type>
 Matrix<vector_type>::Matrix(const Matrix& other)
@@ -72,6 +75,7 @@ Matrix<vector_type>::Matrix(const Matrix& other)
     row.set_start_index(1);
     this->push_back(row);
   }
+  this->shrink_to_fit();
 }
 template <typename vector_type>
 Matrix<vector_type>::Matrix(const MathVector<MathVector<vector_type>>& other)
@@ -80,9 +84,10 @@ Matrix<vector_type>::Matrix(const MathVector<MathVector<vector_type>>& other)
   for (size_t i = 1; i <= other_N; ++i) {
     MathVector<vector_type> row =
         other.MathVector<MathVector<vector_type>>::operator[](i);
-    row.set_start_index(1);  // принудительно выставл€ем 1 (дл€ обычной матрицы)
+    row.set_start_index(1);  // Init with 1 for default matrix
     this->push_back(row);
   }
+  this->shrink_to_fit();
 }
 
 template <typename vector_type>
@@ -91,13 +96,22 @@ Matrix<vector_type> Matrix<vector_type>::Transposition() const noexcept {
   size_t this_M = (*this).getM();
   Matrix<vector_type> res;
   for (size_t i = 1; i <= this_M; ++i) {
-    MathVector<vector_type> row;  // сам инициализируетс€ старт индексом 1
+    MathVector<vector_type> row;  // Self inits with start_index = 1
     for (size_t j = 1; j <= this_N; ++j) {
       static_cast<Vector<vector_type>&>(row).push_back(
           this->MathVector<MathVector<vector_type>>::operator[](j)[i]);
     }
     res.push_back(row);
   }
+  res.shrink_to_fit();
+  return res;
+}
+
+template <typename vector_type>
+Matrix<vector_type> Matrix<vector_type>::operator*(
+    double scalar) const noexcept {
+  Matrix<vector_type> res(*this);
+  res *= scalar;  // Reuse inherited *=
   return res;
 }
 
@@ -114,7 +128,7 @@ Matrix<vector_type> Matrix<vector_type>::operator*(
   size_t other_M = other.getM();
   Matrix<vector_type> res;
   for (size_t i = 1; i <= this_N; ++i) {
-    MathVector<vector_type> row;  // сам инициализируетс€ старт индексом 1
+    MathVector<vector_type> row;  // Self inits with start_index = 1
     for (size_t j = 1; j <= other_M; ++j) {
       double val = this->MathVector<MathVector<vector_type>>::operator[](i) *
                    otherT.MathVector<MathVector<vector_type>>::operator[](j);
@@ -122,12 +136,13 @@ Matrix<vector_type> Matrix<vector_type>::operator*(
     }
     res.push_back(row);
   }
+  res.shrink_to_fit();
   return res;
 }
 template <typename vector_type>
 Matrix<vector_type>& Matrix<vector_type>::operator*=(
     const Matrix<vector_type>& other) {
-  *this = *this * other;
+  *this = *this * other;  // <-- operator*
   return *this;
 }
 template <typename vector_type>

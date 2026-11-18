@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string>
 #include <stdexcept>
+#include <limits>
 #include "matrix.h"
 #include "trianglematrix.h"
 
@@ -14,7 +15,7 @@ size_t input_size(const std::string& prompt) {
         }
         std::cout << "Ошибка! Введите положительное целое число.\n";
         std::cin.clear();
-        std::cin.ignore(32767, '\n');
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     }
 }
 
@@ -28,7 +29,7 @@ double input_scalar(const std::string& prompt) {
         }
         std::cout << "Ошибка! Некорректное число.\n";
         std::cin.clear();
-        std::cin.ignore(32767, '\n');
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     }
 }
 
@@ -79,7 +80,7 @@ int main() {
         if (!(std::cin >> choice)) {
             std::cout << "Некорректный ввод! Выберите число из меню.\n";
             std::cin.clear();
-            std::cin.ignore(32767, '\n');
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             continue;
         }
 
@@ -97,13 +98,16 @@ int main() {
 
             try {
                 if (op == "+") {
-                    std::cout << "Результат A + B:\n" << (A + B);
+                    Matrix<double> C = A + B;
+                    std::cout << "Результат A + B:\n" << C;
                 }
                 else if (op == "-") {
-                    std::cout << "Результат A - B:\n" << (A - B);
+                    Matrix<double> C = A - B;
+                    std::cout << "Результат A - B:\n" << C;
                 }
                 else if (op == "*") {
-                    std::cout << "Результат A * B:\n" << (A * B);
+                    Matrix<double> C = A * B;
+                    std::cout << "Результат A * B:\n" << C;
                 }
                 else if (op == "+=") {
                     A += B;
@@ -139,13 +143,16 @@ int main() {
 
             try {
                 if (op == "+") {
-                    std::cout << "Результат A + B:\n" << (A + B);
+                    TriangleMatrix<double> C = A + B;
+                    std::cout << "Результат A + B:\n" << C;
                 }
                 else if (op == "-") {
-                    std::cout << "Результат A - B:\n" << (A - B);
+                    TriangleMatrix<double> C = A - B;
+                    std::cout << "Результат A - B:\n" << C;
                 }
                 else if (op == "*") {
-                    std::cout << "Результат A * B:\n" << (A * B);
+                    TriangleMatrix<double> C = A * B;
+                    std::cout << "Результат A * B:\n" << C;
                 }
                 else if (op == "+=") {
                     A += B;
@@ -180,11 +187,14 @@ int main() {
 
             try {
                 if (op == "*") {
-                    std::cout << "Результат левого умножения (скаляр * Matrix):\n" << (scalar * A);
-                    std::cout << "Результат правого умножения (Matrix * скаляр):\n" << (A * scalar);
+                    Matrix<double> C = scalar * A;
+                    std::cout << "Результат левого умножения (скаляр * Matrix):\n" << C;
+                    Matrix<double> D = A * scalar;
+                    std::cout << "\nРезультат правого умножения (Matrix * скаляр):\n" << D;
                 }
                 else if (op == "/") {
-                    std::cout << "Результат деления (Matrix / скаляр):\n" << (A / scalar);
+                    Matrix<double> C = A / scalar;
+                    std::cout << "Результат деления (Matrix / скаляр):\n" << C;
                 }
                 else if (op == "*=") {
                     A *= scalar;
@@ -215,11 +225,14 @@ int main() {
 
             try {
                 if (op == "*") {
-                    std::cout << "Результат левого умножения (скаляр * TriangleMatrix):\n" << (scalar * A);
-                    std::cout << "Результат правого умножения (TriangleMatrix * скаляр):\n" << (A * scalar);
+                    TriangleMatrix<double> C = scalar * A;
+                    std::cout << "Результат левого умножения (скаляр * TriangleMatrix):\n" << C;
+                    TriangleMatrix<double> D = A * scalar;
+                    std::cout << "\nРезультат правого умножения (TriangleMatrix * скаляр):\n" << D;
                 }
                 else if (op == "/") {
-                    std::cout << "Результат деления (TriangleMatrix / скаляр):\n" << (A / scalar);
+                    TriangleMatrix<double> C = A / scalar;
+                    std::cout << "Результат деления (TriangleMatrix / скаляр):\n" << C;
                 }
                 else if (op == "*=") {
                     A *= scalar;
@@ -248,7 +261,7 @@ int main() {
             break;
         }
         case 0:
-            std::cout << "Выход из программы Матричный калькулятор. До свидания!\n";
+            std::cout << "Выход из программы. До свидания!\n";
             break;
         default:
             std::cout << "Неверный пункт меню! Выберите число от 0 до 5.\n";

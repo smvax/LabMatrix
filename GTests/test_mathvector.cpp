@@ -354,7 +354,7 @@ TEST(ClassMathVector, can_check_eq_true_uneq_false_same) {
     EXPECT_DOUBLE_EQ(mv2[4], 100);
 }
 
-TEST(ClassMathVector, check_eq_false_uneq_true_same_size) {
+TEST(ClassMathVector, can_check_eq_false_uneq_true_same_size) {
     MathVector<double> mv1({ 0, 1.5, -2.35, 100 });
     MathVector<double> mv2({ 0, 1.5, -2.35, 100.00001 });
 
@@ -374,7 +374,7 @@ TEST(ClassMathVector, check_eq_false_uneq_true_same_size) {
     EXPECT_DOUBLE_EQ(mv2[4], 100.00001);
 }
 
-TEST(ClassMathVector, check_eq_false_uneq_true_diff_size) {
+TEST(ClassMathVector, can_check_eq_false_uneq_true_diff_size) {
     MathVector<double> mv1({ 0.0, 1.5, -2.34, 100.0 });
     MathVector<double> mv2({ 0.0, 1.5, -2.34 });
 
@@ -404,7 +404,7 @@ TEST(ClassMathVector, can_check_eq_true_uneq_false_empty) {
     EXPECT_EQ(mv2.get_size(), 0);
 }
 
-TEST(ClassMathVector, check_eq_true_uneq_false_itself) {
+TEST(ClassMathVector, can_check_eq_true_uneq_false_itself) {
     MathVector<double> mv1({ 0.0, 1.5, -2.34, 100.0 });
 
     EXPECT_TRUE(mv1 == mv1);
