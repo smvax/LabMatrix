@@ -255,9 +255,7 @@ int main() {
             size_t N = input_size("Введите размер треугольной матрицы: ");
             TriangleMatrix<double> A = input_triangle_matrix(N);
             std::cout << "\nВведенная матрица:\n" << A;
-
-            auto& non_const_A = const_cast<TriangleMatrix<double>&>(A);
-            std::cout << "Определитель треугольной матрицы равен: " << non_const_A.getDeterminant() << "\n";
+            std::cout << "Определитель треугольной матрицы равен: " << A.getDeterminant() << "\n";
             break;
         }
         case 0:

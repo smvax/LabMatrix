@@ -48,6 +48,11 @@ TEST(ClassTriangleMatrix, can_throw_when_init_list_has_elements_below_diagonal) 
         }), std::invalid_argument);
 }
 
+TEST(ClassTriangleMatrix, can_throw_when_init_list_is_not_square) {
+  EXPECT_THROW(TriangleMatrix<double> matrix({{1, 2, 3}, {0, 5, 6}}),
+               std::invalid_argument);
+}
+
 TEST(ClassTriangleMatrix, can_create_with_copy_constructor_and_compare) {
     TriangleMatrix<double> matrix({
         {3, 4, 5},

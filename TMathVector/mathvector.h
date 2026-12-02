@@ -163,7 +163,7 @@ double MathVector<vector_type>::operator*(const MathVector& other) const {
   }
   double res = 0;
   size_t size = this->get_size();
-  for (int i = 1; i <= size; ++i) {
+  for (size_t i = 1; i <= size; ++i) {
     res += (*this)[i] * other[i];
   }
   return res;

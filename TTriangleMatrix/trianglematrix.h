@@ -88,6 +88,14 @@ template <typename vector_type>
 TriangleMatrix<vector_type>::TriangleMatrix(
     std::initializer_list<std::initializer_list<vector_type>> list)
     : MathVector<MathVector<vector_type>>() {
+  size_t total_rows = list.size();
+  for (auto& row_list :
+       list) {
+    if (row_list.size() != total_rows) {
+      throw std::invalid_argument(
+          "ERROR: Initializer list must represent a square matrix!");
+    }
+  }
   size_t current_row = 1;
   for (auto& row_list : list) {
     MathVector<vector_type> row;
@@ -111,7 +119,6 @@ TriangleMatrix<vector_type>::TriangleMatrix(
   }
   this->shrink_to_fit();
 }
-
 template <typename vector_type>
 TriangleMatrix<vector_type>::TriangleMatrix(
     const TriangleMatrix<vector_type>& other)
