@@ -48,7 +48,7 @@ Matrix<vector_type>::Matrix(size_t N, size_t M)
   for (size_t i = 1; i <= N; ++i) {
     MathVector<vector_type> row;  // Self inits with start_index = 1
     for (size_t j = 1; j <= M; ++j) {
-      static_cast<Vector<vector_type>&>(row).push_back(vector_type(0));
+      row.push_back(vector_type(0));
     }
     this->push_back(row);
   }
@@ -98,7 +98,7 @@ Matrix<vector_type> Matrix<vector_type>::Transposition() const noexcept {
   for (size_t i = 1; i <= this_M; ++i) {
     MathVector<vector_type> row;  // Self inits with start_index = 1
     for (size_t j = 1; j <= this_N; ++j) {
-      static_cast<Vector<vector_type>&>(row).push_back(
+      row.push_back(
           this->MathVector<MathVector<vector_type>>::operator[](j)[i]);
     }
     res.push_back(row);
@@ -130,9 +130,9 @@ Matrix<vector_type> Matrix<vector_type>::operator*(
   for (size_t i = 1; i <= this_N; ++i) {
     MathVector<vector_type> row;  // Self inits with start_index = 1
     for (size_t j = 1; j <= other_M; ++j) {
-      double val = this->MathVector<MathVector<vector_type>>::operator[](i) *
-                   otherT.MathVector<MathVector<vector_type>>::operator[](j);
-      static_cast<Vector<vector_type>&>(row).push_back(val);
+      double val =
+          (*this)[i] * otherT[j];
+      row.push_back(val);
     }
     res.push_back(row);
   }
@@ -150,7 +150,7 @@ inline std::ostream& operator<<(std::ostream& out,
                                 const Matrix<vector_type>& matrix) {
   size_t N = matrix.getN();
   for (size_t i = 1; i <= N; ++i) {
-    out << matrix.MathVector<MathVector<vector_type>>::operator[](i) << "\n";
+    out << matrix[i] << "\n";
   }
   return out;
 }

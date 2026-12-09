@@ -500,3 +500,17 @@ TEST(ClassTriangleMatrix, can_add_and_subtract_empty) {
     EXPECT_EQ(res_add.getN(), 0);
     EXPECT_EQ(res_sub.getN(), 0);
 }
+
+TEST(ClassTriangleMatrix, test_strange_behaviour) {
+  TriangleMatrix<double> A({{1, 2, 3}, {0, 0, 2}, {0, 0, 4}});
+  TriangleMatrix<double> B({{1, 2, 3}, {0, 2, 6}, {0, 0, 0}});
+  TriangleMatrix<double> C({{2, 4, 6}, {0, 2, 8}, {0, 0, 4}});
+
+  EXPECT_EQ(A + B, C);
+
+  std::stringstream ss;
+  ss << (TriangleMatrix<double>(A + B));
+  std::string expected_output = "[ 2 4 6 ]\n[ 0 2 8 ]\n[ 0 0 4 ]\n";
+
+ EXPECT_EQ(ss.str(), expected_output);
+}

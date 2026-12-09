@@ -103,7 +103,8 @@ MathVector<vector_type>& MathVector<vector_type>::operator+=(
         "ERROR: Two MathVectors being added have unequal sizes!");
   }
   size_t size = this->get_size();
-  for (size_t i = 1; i <= size; ++i) {
+  size_t start = this->get_start_index();
+  for (size_t i = start; i < start + size; ++i) {
     (*this)[i] += other[i];
   }
   return (*this);
@@ -116,11 +117,13 @@ MathVector<vector_type>& MathVector<vector_type>::operator-=(
         "ERROR: Two MathVectors being substracted have unequal sizes!");
   }
   size_t size = this->get_size();
-  for (size_t i = 1; i <= size; ++i) {
+  size_t start = this->get_start_index();
+  for (size_t i = start; i < start + size; ++i) {
     (*this)[i] -= other[i];
   }
   return (*this);
 }
+
 template <typename vector_type>
 MathVector<vector_type> MathVector<vector_type>::operator+(
     const MathVector<vector_type>& other) const {
@@ -139,11 +142,15 @@ template <typename vector_type>
 bool MathVector<vector_type>::operator==(
     const MathVector<vector_type>& other) const noexcept {
   if (this != &other) {
-    size_t size = this->get_size();
-    if (size != other.get_size()) {
+    if (this->get_size() != other.get_size()) {
       return false;
     }
-    for (size_t i = 1; i <= size; ++i) {
+    if (this->get_start_index() != other.get_start_index()) {
+      return false;
+    }
+    size_t size = this->get_size();
+    size_t start = this->get_start_index();
+    for (size_t i = start; i < start + size; ++i) {
       if ((*this)[i] != other[i]) {
         return false;
       }

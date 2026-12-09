@@ -159,10 +159,9 @@ TriangleMatrix<vector_type> TriangleMatrix<vector_type>::operator*(
     for (size_t j = i; j <= N; ++j) {
       vector_type sum = vector_type(0);
       for (size_t k = i; k <= j; ++k) {
-        sum += this->MathVector<MathVector<vector_type>>::operator[](i)[k] *
-               other.MathVector<MathVector<vector_type>>::operator[](k)[j];
+        sum += (*this)[i][k] * other[k][j];
       }
-      res.MathVector<MathVector<vector_type>>::operator[](i)[j] = sum;
+      res[i][j] = sum;
     }
   }
   return res;
