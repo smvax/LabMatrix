@@ -6,90 +6,90 @@
 
 template <typename vector_type>
 class Vector {
-  MemData<vector_type> _mem;  // хранилище данных + размер  + вместимость
-  size_t _front;              // индекс первого элемента
-  size_t _back;               // индекс последнего элемента
+  MemData<vector_type> _mem;  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ + пїЅпїЅпїЅпїЅпїЅпїЅ  + пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+  size_t _front;              // пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+  size_t _back;               // пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 
  public:
-  // конструкторы
-  Vector(size_t size = 0);  // конструктор по размеру + по умолчанию
-  Vector(std::initializer_list<vector_type>);  // конструктор по списку
-                                               // инициализации
-  Vector(const vector_type*, size_t);          // конструктор инициализации
-  Vector(const Vector<vector_type>&);          // конструктор копирования
-  Vector(Vector<vector_type>&&) noexcept;      // конструктор с move-семантикой
-                                               // деструктор
-  ~Vector() = default;                         // напишется компилятором
+  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+  Vector(size_t size = 0);  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ + пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+  Vector(std::initializer_list<vector_type>);  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
+                                               // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+  Vector(const vector_type*, size_t);          // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+  Vector(const Vector<vector_type>&);          // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+  Vector(Vector<vector_type>&&) noexcept;      // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ move-пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+                                               // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+  ~Vector() = default;                         // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 
-  // публичные методы проверок
-  inline bool is_empty() const noexcept;  // на пустоту
-  inline bool is_full() const noexcept;   // на переполнение
+  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+  inline bool is_empty() const noexcept;  // пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+  inline bool is_full() const noexcept;   // пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 
-  // геттеры
-  inline size_t get_size() const noexcept;      // размера
-  inline size_t get_capacity() const noexcept;  // вместимости
-  inline vector_type get_front() const;  // первого элемента (возвр. копию)
+  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+  inline size_t get_size() const noexcept;      // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+  inline size_t get_capacity() const noexcept;  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+  inline vector_type get_front() const;  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅпїЅпїЅ. пїЅпїЅпїЅпїЅпїЅ)
   inline vector_type get_front_idx()
-      const;  // первого элемента (возвр. индекс) ДЛЯ GTESTS
-  inline vector_type get_back() const;  // последнего элемента (возвр. копию)
+      const;  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅпїЅпїЅ. пїЅпїЅпїЅпїЅпїЅпїЅ) пїЅпїЅпїЅ GTESTS
+  inline vector_type get_back() const;  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅпїЅпїЅ. пїЅпїЅпїЅпїЅпїЅ)
   inline vector_type get_back_idx()
-      const;  // последнего элемента (возвр. индес) ДЛЯ GTESTS
+      const;  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅпїЅпїЅ. пїЅпїЅпїЅпїЅпїЅ) пїЅпїЅпїЅ GTESTS
   inline MemData<vector_type> get_mem_copy()
-      const noexcept;  // копии мемдаты (для тестов)
+      const noexcept;  // пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ)
   inline const MemData<vector_type>& get_mem_original()
-      const noexcept;  // оригинала мемдаты (для тестов на move)
+      const noexcept;  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ move)
 
-  // сеттеры
-  inline vector_type& front_ref();  // первого элемента (возвр. ссылку)
-  inline vector_type& back_ref();   // последнего элемента (возвр. ссылку)
+  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+  inline vector_type& front_ref();  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅпїЅпїЅ. пїЅпїЅпїЅпїЅпїЅпїЅ)
+  inline vector_type& back_ref();   // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅпїЅпїЅ. пїЅпїЅпїЅпїЅпїЅпїЅ)
 
-  // публичные методы вставок
-  void push_front(vector_type) noexcept;                // 1 элемента в начало
-  void push_front_many(vector_type*, size_t) noexcept;  // нескольких в начало
-  void push_back(vector_type) noexcept;                 // 1 элемента в конец
-  void push_back_many(vector_type*, size_t) noexcept;   // нескольких в конец
-  void insert(vector_type, size_t);                     // 1 элемента по позиции
-  void insert_many(vector_type*, size_t, size_t);       // нескольких по позиции
+  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+  void push_front(vector_type) noexcept;                // 1 пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
+  void push_front_many(vector_type*, size_t) noexcept;  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
+  void push_back(vector_type) noexcept;                 // 1 пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅ
+  void push_back_many(vector_type*, size_t) noexcept;   // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅ
+  void insert(vector_type, size_t);                     // 1 пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+  void insert_many(vector_type*, size_t, size_t);       // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 
-  // удалений
-  void pop_front();                 // 1 элемента из начала
-  void pop_front_many(size_t);      // нескольких из начала
-  void pop_back();                  // 1 элемента из конца
-  void pop_back_many(size_t);       // нескольких из конца
-  void erase(size_t);               // 1 элемента по позиции
-  void erase_many(size_t, size_t);  // нескольких по позиции
-  void shrink_to_fit();             // неиспользуемой памяти
+  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+  void pop_front();                 // 1 пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
+  void pop_front_many(size_t);      // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
+  void pop_back();                  // 1 пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
+  void pop_back_many(size_t);       // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
+  void erase(size_t);               // 1 пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+  void erase_many(size_t, size_t);  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+  void shrink_to_fit();             // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
 
-  // перегрузки операторов
+  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
   Vector<vector_type>& operator=(
-      const Vector<vector_type>&) noexcept;  // присваивания
+      const Vector<vector_type>&) noexcept;  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
   Vector<vector_type>& operator=(
-      Vector<vector_type>&&) noexcept;  // присваивания с move-семантикой
+      Vector<vector_type>&&) noexcept;  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ move-пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
   vector_type operator[](
-      size_t) const noexcept;  // обращения по индексу (не изм., возвр. копию)
+      size_t) const noexcept;  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅ пїЅпїЅпїЅ., пїЅпїЅпїЅпїЅпїЅ. пїЅпїЅпїЅпїЅпїЅ)
   vector_type& operator[](
-      size_t) noexcept;  // обращения по индексу (изм., возвр. ссылку)
+      size_t) noexcept;  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅ., пїЅпїЅпїЅпїЅпїЅ. пїЅпїЅпїЅпїЅпїЅпїЅ)
 
-  // дружественные функции
-  // перегрузки ввода-вывода
+  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ-пїЅпїЅпїЅпїЅпїЅпїЅ
   template <typename vector_type>
   friend std::ostream& operator<<(std::ostream&,
-                                  const Vector<vector_type>&);  // вывода
+                                  const Vector<vector_type>&);  // пїЅпїЅпїЅпїЅпїЅпїЅ
   template <typename vector_type>
   friend std::istream& operator>>(std::istream&,
-                                  Vector<vector_type>&);  // ввода
-  // сортировки и перемешивания
+                                  Vector<vector_type>&);  // пїЅпїЅпїЅпїЅпїЅ
+  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
   template <typename vector_type>
-  friend void quick_sort(Vector<vector_type>&);  // сортировки (Хоара)
+  friend void quick_sort(Vector<vector_type>&);  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅпїЅпїЅ)
   template <typename vector_type>
-  friend void shuffle(Vector<vector_type>&);  // перемешивания (Фишер-Йетса)
+  friend void shuffle(Vector<vector_type>&);  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅпїЅпїЅ-пїЅпїЅпїЅпїЅпїЅ)
 
  private:
-  // служебный метод получения (геттер) физического индекса по относительному
+  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅпїЅпїЅпїЅ) пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
   inline size_t get_mem_index(size_t i) const;
 };
 
-// реализация инлайновых методов в хедере, но вне класса
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
 template <typename vector_type>
 inline bool Vector<vector_type>::is_empty() const noexcept {
   return _mem.is_empty();
@@ -168,9 +168,9 @@ inline size_t Vector<vector_type>::get_mem_index(size_t i) const {
   return ((i + _front) % _mem._capacity);
 }
 
-//========РЕАЛИЗАЦИЯ=======
+//========пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ=======
 
-// конструкторы
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 template <typename vector_type>
 Vector<vector_type>::Vector(size_t size) {
   MemData<vector_type> temp(size);
@@ -219,8 +219,8 @@ Vector<vector_type>::Vector(Vector<vector_type>&& other) noexcept {
   other._back = 0;
 }
 
-// публичные методы
-// вставок
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 template <typename vector_type>
 void Vector<vector_type>::push_front(vector_type element) noexcept {
   _mem._size++;
@@ -237,7 +237,7 @@ void Vector<vector_type>::push_front(vector_type element) noexcept {
 template <typename vector_type>
 void Vector<vector_type>::push_front_many(vector_type* elements,
                                           size_t size) noexcept {
-  for (int i = size - 1; i >= 0; i--) {  // идем с конца тк кладем в начало
+  for (int i = size - 1; i >= 0; i--) {  // пїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
     push_front(elements[i]);
   }
 }
@@ -257,7 +257,7 @@ void Vector<vector_type>::push_back(vector_type element) noexcept {
 template <typename vector_type>
 void Vector<vector_type>::push_back_many(vector_type* elements,
                                          size_t size) noexcept {
-  for (int i = 0; i < size; i++) {  // идем с начала тк кладем в конец
+  for (int i = 0; i < size; i++) {  // пїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅ
     push_back(elements[i]);
   }
 }
@@ -297,7 +297,7 @@ void Vector<vector_type>::insert_many(vector_type* elements, size_t size,
   }
 }
 
-// удалений
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 template <typename vector_type>
 void Vector<vector_type>::pop_front() {
   if (_mem._size == 0) {
@@ -436,7 +436,7 @@ void Vector<vector_type>::shrink_to_fit() {
   _mem._capacity = _mem._size;
 }
 
-// перегрузки операторов
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 template <typename vector_type>
 Vector<vector_type>& Vector<vector_type>::operator=(
     const Vector<vector_type>& other) noexcept {
@@ -468,8 +468,8 @@ vector_type& Vector<vector_type>::operator[](size_t i) noexcept {
   return _mem._data[(*this).get_mem_index(i)];
 }
 
-// дружественные функции
-// сортировки и перемешивания
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 template <typename vector_type>
 void quick_sort(Vector<vector_type>& vector) {
   quick_sort(vector._mem);
@@ -478,10 +478,10 @@ template <typename vector_type>
 void shuffle(Vector<vector_type>& vector) {
   shuffle(vector._mem);
 }
-// перегрузки ввода-вывода
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ-пїЅпїЅпїЅпїЅпїЅпїЅ
 template <typename vector_type>
 std::ostream& operator<<(std::ostream& out,
-                         const Vector<vector_type>& vector) {  // вывода
+                         const Vector<vector_type>& vector) {  // пїЅпїЅпїЅпїЅпїЅпїЅ
   out << "{ ";
   size_t size = vector.get_size();
   if (size != 0) {
@@ -495,7 +495,7 @@ std::ostream& operator<<(std::ostream& out,
 };
 template <typename vector_type>
 std::istream& operator>>(std::istream& in,
-                         Vector<vector_type>& vector) {  // ввода
+                         Vector<vector_type>& vector) {  // пїЅпїЅпїЅпїЅпїЅ
   Vector<vector_type> temp;
   vector_type element;
   in >> element;
@@ -506,7 +506,7 @@ std::istream& operator>>(std::istream& in,
   return in;
 };
 
-//// инстанцирование шаблона (генерация объектного файла под определенный тд):
+//// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ):
 // template class Vector<double>;
 // template std::ostream& operator<< (std::ostream& out, const Vector<double>&
 // v1); template std::istream& operator>> (std::istream& in, Vector<double>&
