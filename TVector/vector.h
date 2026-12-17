@@ -1,117 +1,514 @@
 #pragma once
-#include <iostream>
 #include <cstdlib>
+#include <iostream>
+
 #include "memdata.h"
 
-template<typename vector_type>
+template <typename vector_type>
 class Vector {
-    MemData<vector_type> _mem;	// õðàíèëèùå äàííûõ + ðàçìåð  + âìåñòèìîñòü
-    size_t _front;				// èíäåêñ ïåðâîãî ýëåìåíòà
-    size_t _back;				// èíäåêñ ïîñëåäíåãî ýëåìåíòà
+  MemData<vector_type> _mem;  // ��������� ������ + ������  + �����������
+  size_t _front;              // ������ ������� ��������
+  size_t _back;               // ������ ���������� ��������
 
-public:
-	// êîíñòðóêòîðû
-    Vector(size_t size = 0);					// êîíñòðóêòîð ïî ðàçìåðó + ïî óìîë÷àíèþ
-    Vector(std::initializer_list<vector_type>); // êîíñòðóêòîð ïî ñïèñêó èíèöèàëèçàöèè
-    Vector(vector_type*, size_t);               // êîíñòðóêòîð èíèöèàëèçàöèè
-    Vector(const Vector<vector_type>&);         // êîíñòðóêòîð êîïèðîâàíèÿ
-    Vector(Vector<vector_type>&&) noexcept;     // êîíñòðóêòîð ñ move-ñåìàíòèêîé
-	// äåñòðóêòîð
-    ~Vector() = default; //íàïèøåòñÿ êîìïèëÿòîðîì
+ public:
+  // ������������
+  Vector(size_t size = 0);  // ����������� �� ������� + �� ���������
+  Vector(std::initializer_list<vector_type>);  // ����������� �� ������
+                                               // �������������
+  Vector(const vector_type*, size_t);          // ����������� �������������
+  Vector(const Vector<vector_type>&);          // ����������� �����������
+  Vector(Vector<vector_type>&&) noexcept;      // ����������� � move-����������
+                                               // ����������
+  ~Vector() = default;                         // ��������� ������������
 
-	// ïóáëè÷íûå ìåòîäû ïðîâåðîê
-	inline bool is_empty() const noexcept {			// íà ïóñòîòó
-		return _mem.is_empty();
-	}
-	inline bool is_full() const noexcept {			// íà ïåðåïîëíåíèå
-		return _mem.is_full();
-	}
+  // ��������� ������ ��������
+  inline bool is_empty() const noexcept;  // �� �������
+  inline bool is_full() const noexcept;   // �� ������������
 
-	// ãåòòåðû
-	inline size_t get_size() const noexcept {		// ðàçìåðà
-		return _mem._size;
-	}
-	inline size_t get_capacity() const noexcept {	// âìåñòèìîñòè
-		return _mem._capacity;
-	}
-	inline vector_type get_front() const {			// ïåðâîãî ýëåìåíòà (âîçâð. êîïèþ)
-		if (_mem._size != 0) {
-			return (_mem._data)[_front];
-		}
-		else {
-			throw std::logic_error("ERROR: Vector is empty! Can't get front");
-		}
-	}
-	inline vector_type get_back() const {			// ïîñëåäíåãî ýëåìåíòà (âîçâð. êîïèþ)
-		if (_mem._size != 0) {
-			return (_mem._data)[_back];
-		}
-		else {
-			throw std::logic_error("ERROR: Vector is empty! Can't get back");
-		}
-	}
-	inline MemData<vector_type> get_mem_copy() const noexcept {            // êîïèè ìåìäàòû (äëÿ òåñòîâ)
-		return _mem;
-	}
-	inline const MemData<vector_type>& get_mem_original() const noexcept { // îðèãèíàëà ìåìäàòû (äëÿ òåñòîâ íà move)
-		return _mem;
-	}
+  // �������
+  inline size_t get_size() const noexcept;      // �������
+  inline size_t get_capacity() const noexcept;  // �����������
+  inline vector_type get_front() const;  // ������� �������� (�����. �����)
+  inline vector_type get_front_idx()
+      const;  // ������� �������� (�����. ������) ��� GTESTS
+  inline vector_type get_back() const;  // ���������� �������� (�����. �����)
+  inline vector_type get_back_idx()
+      const;  // ���������� �������� (�����. �����) ��� GTESTS
+  inline MemData<vector_type> get_mem_copy()
+      const noexcept;  // ����� ������� (��� ������)
+  inline const MemData<vector_type>& get_mem_original()
+      const noexcept;  // ��������� ������� (��� ������ �� move)
 
-	// ñåòòåðû
-	inline vector_type& front_ref() {				// ïåðâîãî ýëåìåíòà (âîçâð. ññûëêó)
-		if (_mem._size != 0) {
-			return (_mem._data)[_front];
-		}
-		else {
-			throw std::logic_error("ERROR: Vector is empty! Can't set front");
-		}
-	}
-	inline vector_type& back_ref() {				// ïîñëåäíåãî ýëåìåíòà (âîçâð. ññûëêó)
-		if (_mem._size != 0) {
-			return (_mem._data)[_back];
-		}
-		else {
-			throw std::logic_error("ERROR: Vector is empty! Can't set back");
-		}
-	}
+  // �������
+  inline vector_type& front_ref();  // ������� �������� (�����. ������)
+  inline vector_type& back_ref();   // ���������� �������� (�����. ������)
 
-	// ïóáëè÷íûå ìåòîäû âñòàâîê
-    void push_front(vector_type) noexcept;					// 1 ýëåìåíòà â íà÷àëî
-    void push_front_many(vector_type*, size_t) noexcept;	// íåñêîëüêèõ â íà÷àëî
-    void push_back(vector_type) noexcept;					// 1 ýëåìåíòà â êîíåö
-    void push_back_many(vector_type*, size_t) noexcept;		// íåñêîëüêèõ â êîíåö
-    void insert(vector_type, size_t);						// 1 ýëåìåíòà ïî ïîçèöèè
-    void insert_many(vector_type*, size_t, size_t);			// íåñêîëüêèõ ïî ïîçèöèè
+  // ��������� ������ �������
+  void push_front(vector_type) noexcept;                // 1 �������� � ������
+  void push_front_many(vector_type*, size_t) noexcept;  // ���������� � ������
+  void push_back(vector_type) noexcept;                 // 1 �������� � �����
+  void push_back_many(vector_type*, size_t) noexcept;   // ���������� � �����
+  void insert(vector_type, size_t);                     // 1 �������� �� �������
+  void insert_many(vector_type*, size_t, size_t);       // ���������� �� �������
 
-	// óäàëåíèé
-    void pop_front();                               // 1 ýëåìåíòà èç íà÷àëà
-    void pop_front_many(size_t);					// íåñêîëüêèõ èç íà÷àëà
-    void pop_back();                                // 1 ýëåìåíòà èç êîíöà
-    void pop_back_many(size_t);						// íåñêîëüêèõ èç êîíöà
-    void erase(size_t);                             // 1 ýëåìåíòà ïî ïîçèöèè
-    void erase_many(size_t, size_t);				// íåñêîëüêèõ ïî ïîçèöèè
+  // ��������
+  void pop_front();                 // 1 �������� �� ������
+  void pop_front_many(size_t);      // ���������� �� ������
+  void pop_back();                  // 1 �������� �� �����
+  void pop_back_many(size_t);       // ���������� �� �����
+  void erase(size_t);               // 1 �������� �� �������
+  void erase_many(size_t, size_t);  // ���������� �� �������
+  void shrink_to_fit();             // �������������� ������
 
-	// ïåðåãðóçêè îïåðàòîðîâ
-    Vector<vector_type>& operator=(const Vector<vector_type>&) noexcept;      // ïðèñâàèâàíèÿ
-    Vector<vector_type>& operator=(Vector<vector_type>&&) noexcept;           // ïðèñâàèâàíèÿ ñ move-ñåìàíòèêîé
-	vector_type operator[](size_t) const noexcept;       // îáðàùåíèÿ ïî èíäåêñó (íå èçì., âîçâð. êîïèþ)
-    vector_type& operator[](size_t) noexcept;            // îáðàùåíèÿ ïî èíäåêñó (èçì., âîçâð. ññûëêó)
+  // ���������� ����������
+  Vector<vector_type>& operator=(
+      const Vector<vector_type>&) noexcept;  // ������������
+  Vector<vector_type>& operator=(
+      Vector<vector_type>&&) noexcept;  // ������������ � move-����������
+  vector_type operator[](
+      size_t) const noexcept;  // ��������� �� ������� (�� ���., �����. �����)
+  vector_type& operator[](
+      size_t) noexcept;  // ��������� �� ������� (���., �����. ������)
 
-	// äðóæåñòâåííûå ôóíêöèè
-	// ïåðåãðóçêè ââîäà-âûâîäà
-	template <typename vector_type>
-	friend std::ostream& operator<< (std::ostream&, const Vector<vector_type>&);	// âûâîäà
-	template <typename vector_type>
-	friend std::istream& operator>> (std::istream&, Vector<vector_type>&);			// ââîäà
-	// ñîðòèðîâêè è ïåðåìåøèâàíèÿ
-	template <typename vector_type>
-    friend void quick_sort(Vector<vector_type>&);		// ñîðòèðîâêè (Õîàðà)
-	template <typename vector_type>
-	friend void shuffle(Vector<vector_type>&);	// ïåðåìåøèâàíèÿ (Ôèøåð-Éåòñà)
+  // ������������� �������
+  // ���������� �����-������
+  template <typename vector_type>
+  friend std::ostream& operator<<(std::ostream&,
+                                  const Vector<vector_type>&);  // ������
+  template <typename vector_type>
+  friend std::istream& operator>>(std::istream&,
+                                  Vector<vector_type>&);  // �����
+  // ���������� � �������������
+  template <typename vector_type>
+  friend void quick_sort(Vector<vector_type>&);  // ���������� (�����)
+  template <typename vector_type>
+  friend void shuffle(Vector<vector_type>&);  // ������������� (�����-�����)
 
-private:
-	// ñëóæåáíûé ìåòîä ïîëó÷åíèÿ (ãåòòåð) ôèçè÷åñêîãî èíäåêñà ïî îòíîñèòåëüíîìó
-	inline size_t get_mem_index(size_t i) const {
-		return ((i + _front) % _mem._capacity);
-	}
+ private:
+  // ��������� ����� ��������� (������) ����������� ������� �� ��������������
+  inline size_t get_mem_index(size_t i) const;
 };
+
+// ���������� ���������� ������� � ������, �� ��� ������
+template <typename vector_type>
+inline bool Vector<vector_type>::is_empty() const noexcept {
+  return _mem.is_empty();
+}
+template <typename vector_type>
+inline bool Vector<vector_type>::is_full() const noexcept {
+  return _mem.is_full();
+}
+template <typename vector_type>
+inline size_t Vector<vector_type>::get_size() const noexcept {
+  return _mem._size;
+}
+template <typename vector_type>
+inline size_t Vector<vector_type>::get_capacity() const noexcept {
+  return _mem._capacity;
+}
+template <typename vector_type>
+inline vector_type Vector<vector_type>::get_front() const {
+  if (_mem._size != 0) {
+    return (_mem._data)[_front];
+  } else {
+    throw std::logic_error("ERROR: Vector is empty! Can't get front");
+  }
+}
+template <typename vector_type>
+inline vector_type Vector<vector_type>::get_front_idx() const {
+  if (_mem._size != 0) {
+    return _front;
+  } else {
+    throw std::logic_error("ERROR: Vector is empty! Can't get front");
+  }
+}
+template <typename vector_type>
+inline vector_type Vector<vector_type>::get_back() const {
+  if (_mem._size != 0) {
+    return (_mem._data)[_back];
+  } else {
+    throw std::logic_error("ERROR: Vector is empty! Can't get back");
+  }
+}
+template <typename vector_type>
+inline vector_type Vector<vector_type>::get_back_idx() const {
+  if (_mem._size != 0) {
+    return _back;
+  } else {
+    throw std::logic_error("ERROR: Vector is empty! Can't get back");
+  }
+}
+template <typename vector_type>
+inline MemData<vector_type> Vector<vector_type>::get_mem_copy() const noexcept {
+  return _mem;
+}
+template <typename vector_type>
+inline const MemData<vector_type>& Vector<vector_type>::get_mem_original()
+    const noexcept {
+  return _mem;
+}
+template <typename vector_type>
+inline vector_type& Vector<vector_type>::front_ref() {
+  if (_mem._size != 0) {
+    return (_mem._data)[_front];
+  } else {
+    throw std::logic_error("ERROR: Vector is empty! Can't set front");
+  }
+}
+template <typename vector_type>
+inline vector_type& Vector<vector_type>::back_ref() {
+  if (_mem._size != 0) {
+    return (_mem._data)[_back];
+  } else {
+    throw std::logic_error("ERROR: Vector is empty! Can't set back");
+  }
+}
+template <typename vector_type>
+inline size_t Vector<vector_type>::get_mem_index(size_t i) const {
+  return ((i + _front) % _mem._capacity);
+}
+
+//========����������=======
+
+// ������������
+template <typename vector_type>
+Vector<vector_type>::Vector(size_t size) {
+  MemData<vector_type> temp(size);
+  _mem = (std::move(temp));
+  _front = 0;
+  if (size > 0) {
+    _back = size - 1;
+  } else {
+    _back = 0;
+  }
+}
+template <typename vector_type>
+Vector<vector_type>::Vector(std::initializer_list<vector_type> list) {
+  MemData<vector_type> temp(list);
+  _mem = (std::move(temp));
+  _front = 0;
+  if (_mem._size > 0) {
+    _back = _mem._size - 1;
+  } else {
+    _back = 0;
+  }
+}
+template <typename vector_type>
+Vector<vector_type>::Vector(const vector_type* array, size_t size) {
+  MemData<vector_type> temp(array, size);
+  _mem = (std::move(temp));
+  _front = 0;
+  if (_mem._size > 0) {
+    _back = _mem._size - 1;
+  } else {
+    _back = 0;
+  }
+}
+template <typename vector_type>
+Vector<vector_type>::Vector(const Vector<vector_type>& other) {
+  _mem = other._mem;
+  _front = other._front;
+  _back = other._back;
+}
+template <typename vector_type>
+Vector<vector_type>::Vector(Vector<vector_type>&& other) noexcept {
+  _mem = std::move(other._mem);
+  _front = other._front;
+  other._front = 0;
+  _back = other._back;
+  other._back = 0;
+}
+
+// ��������� ������
+// �������
+template <typename vector_type>
+void Vector<vector_type>::push_front(vector_type element) noexcept {
+  _mem._size++;
+  if (_mem._size > 1) {
+    _front = (_front + _mem._capacity - 1) % _mem._capacity;
+  }
+  _mem._data[_front] = element;
+  if (is_full()) {
+    _mem.reset_memory(_mem._size, _front);
+    _front = 0;
+    _back = _mem._size - 1;
+  }
+}
+template <typename vector_type>
+void Vector<vector_type>::push_front_many(vector_type* elements,
+                                          size_t size) noexcept {
+  for (int i = size - 1; i >= 0; i--) {  // ���� � ����� �� ������ � ������
+    push_front(elements[i]);
+  }
+}
+template <typename vector_type>
+void Vector<vector_type>::push_back(vector_type element) noexcept {
+  _mem._size++;
+  if (_mem._size > 1) {
+    _back = (_back + 1) % _mem._capacity;
+  }
+  _mem._data[_back] = element;
+  if (is_full()) {
+    _mem.reset_memory(_mem._size, _front);
+    _front = 0;
+    _back = _mem._size - 1;
+  }
+}
+template <typename vector_type>
+void Vector<vector_type>::push_back_many(vector_type* elements,
+                                         size_t size) noexcept {
+  for (int i = 0; i < size; i++) {  // ���� � ������ �� ������ � �����
+    push_back(elements[i]);
+  }
+}
+template <typename vector_type>
+void Vector<vector_type>::insert(vector_type element, size_t i) {
+  if (i > _mem._size) {
+    throw std::out_of_range("ERROR: Insert index out of range!");
+  } else {
+    if (i == 0) {
+      push_front(element);
+    } else if (i == _mem._size) {
+      push_back(element);
+    } else {
+      _mem._size++;
+      _back = (_back + 1) % _mem._capacity;
+      for (int j = _mem._size - 1; j > i; j--) {
+        (*this)[j] = (*this)[j - 1];
+      }
+      (*this)[i] = element;
+      if (is_full()) {
+        _mem.reset_memory(_mem._size, _front);
+        _front = 0;
+        _back = _mem._size - 1;
+      }
+    }
+  }
+}
+template <typename vector_type>
+void Vector<vector_type>::insert_many(vector_type* elements, size_t size,
+                                      size_t i) {
+  if (i > _mem._size) {
+    throw std::out_of_range("ERROR: Insert (many) index out of range!");
+  } else {
+    for (int j = 0; j < size; j++) {
+      insert(elements[j], i + j);
+    }
+  }
+}
+
+// ��������
+template <typename vector_type>
+void Vector<vector_type>::pop_front() {
+  if (_mem._size == 0) {
+    throw std::logic_error("ERROR: Empty vector! Can't pop front");
+  } else {
+    _mem._size--;
+    if (_mem._size != 0) {
+      _front = (_front + 1) % _mem._capacity;
+    } else {
+      _front = 0;
+      _back = 0;
+    }
+    if (_mem._capacity - _mem._size > MEM_STEP) {
+      _mem.reset_memory(_mem._size, _front);
+      _front = 0;
+      if (_mem._size != 0) {
+        _back = _mem._size - 1;
+      }
+    }
+  }
+}
+template <typename vector_type>
+void Vector<vector_type>::pop_front_many(size_t count) {
+  if (_mem._size < count) {
+    throw std::logic_error("ERROR: Popping (front) too many elements!");
+  } else {
+    _mem._size -= count;
+    if (_mem._size != 0) {
+      _front = (_front + count) % _mem._capacity;
+    } else {
+      _front = 0;
+      _back = 0;
+    }
+    if (_mem._capacity - _mem._size > MEM_STEP) {
+      _mem.reset_memory(_mem._size, _front);
+      _front = 0;
+      if (_mem._size != 0) {
+        _back = _mem._size - 1;
+      }
+    }
+  }
+}
+template <typename vector_type>
+void Vector<vector_type>::pop_back() {
+  if (_mem._size == 0) {
+    throw std::logic_error("ERROR: Empty vector! Can't pop back");
+  } else {
+    _mem._size--;
+    if (_mem._size != 0) {
+      _back = (_back + _mem._capacity - 1) % _mem._capacity;
+    } else {
+      _front = 0;
+      _back = 0;
+    }
+    if (_mem._capacity - _mem._size > MEM_STEP) {
+      _mem.reset_memory(_mem._size, _front);
+      _front = 0;
+      if (_mem._size != 0) {
+        _back = _mem._size - 1;
+      }
+    }
+  }
+}
+template <typename vector_type>
+void Vector<vector_type>::pop_back_many(size_t count) {
+  if (_mem._size < count) {
+    throw std::logic_error("ERROR: Popping (back) too many elements!");
+  } else {
+    _mem._size -= count;
+    if (_mem._size != 0) {
+      _back = (_back + _mem._capacity - count) % _mem._capacity;
+    } else {
+      _front = 0;
+      _back = 0;
+    }
+    if (_mem._capacity - _mem._size > MEM_STEP) {
+      _mem.reset_memory(_mem._size, _front);
+      _front = 0;
+      if (_mem._size != 0) {
+        _back = _mem._size - 1;
+      }
+    }
+  }
+}
+template <typename vector_type>
+void Vector<vector_type>::erase(size_t i) {
+  if (i >= _mem._size) {
+    throw std::out_of_range("ERROR: Erase index out of range!");
+  } else {
+    if (i == 0) {
+      pop_front();
+    } else if (i == _mem._size - 1) {
+      pop_back();
+    } else {
+      _back = (_back - 1 + _mem._capacity) % _mem._capacity;
+      for (int j = i; j < _mem._size - 1; j++) {
+        (*this)[j] = (*this)[j + 1];
+      }
+      _mem._size--;
+      if (_mem._size == 0) {
+        _front = 0;
+        _back = 0;
+      }
+      if (_mem._capacity - _mem._size > MEM_STEP) {
+        _mem.reset_memory(_mem._size, _front);
+        _front = 0;
+        _back = _mem._size == 0 ? 0 : _mem._size - 1;
+      }
+    }
+  }
+}
+template <typename vector_type>
+void Vector<vector_type>::erase_many(size_t i, size_t count) {
+  if (i + count > _mem._size) {
+    throw std::logic_error("ERROR: Erasing too many elements!");
+  }
+  for (int j = 0; j < count; j++) {
+    erase(i);
+  }
+}
+template <typename vector_type>
+void Vector<vector_type>::shrink_to_fit() {
+  if (is_empty() || is_full()) {
+    return;
+  }
+  vector_type* temp = new vector_type[_mem._size];
+  for (size_t i = 0; i < _mem._size; i++) {
+    temp[i] = _mem._data[(_front + i) % _mem._capacity];
+  }
+  if (_mem._data) {
+    delete[] _mem._data;
+  }
+  _mem._data = temp;
+  _front = 0;
+  _back = _mem._size - 1;
+  _mem._capacity = _mem._size;
+}
+
+// ���������� ����������
+template <typename vector_type>
+Vector<vector_type>& Vector<vector_type>::operator=(
+    const Vector<vector_type>& other) noexcept {
+  if (this != &other) {
+    _mem = other._mem;
+    _front = other._front;
+    _back = other._back;
+  }
+  return (*this);
+}
+template <typename vector_type>
+Vector<vector_type>& Vector<vector_type>::operator=(
+    Vector<vector_type>&& other) noexcept {
+  if (this != &other) {
+    _mem = std::move(other._mem);
+    _front = other._front;
+    other._front = 0;
+    _back = other._back;
+    other._back = 0;
+  }
+  return (*this);
+}
+template <typename vector_type>
+vector_type Vector<vector_type>::operator[](size_t i) const noexcept {
+  return _mem._data[(*this).get_mem_index(i)];
+}
+template <typename vector_type>
+vector_type& Vector<vector_type>::operator[](size_t i) noexcept {
+  return _mem._data[(*this).get_mem_index(i)];
+}
+
+// ������������� �������
+// ���������� � �������������
+template <typename vector_type>
+void quick_sort(Vector<vector_type>& vector) {
+  quick_sort(vector._mem);
+}
+template <typename vector_type>
+void shuffle(Vector<vector_type>& vector) {
+  shuffle(vector._mem);
+}
+// ���������� �����-������
+template <typename vector_type>
+std::ostream& operator<<(std::ostream& out,
+                         const Vector<vector_type>& vector) {  // ������
+  out << "{ ";
+  size_t size = vector.get_size();
+  if (size != 0) {
+    out << vector._mem.get_data_const()[vector._front];
+  }
+  for (size_t i = 1; i < size; i++) {
+    out << ", " << vector._mem.get_data_const()[vector.get_mem_index(i)];
+  }
+  out << " }";
+  return out;
+};
+template <typename vector_type>
+std::istream& operator>>(std::istream& in,
+                         Vector<vector_type>& vector) {  // �����
+  Vector<vector_type> temp;
+  vector_type element;
+  in >> element;
+  while (in >> element) {
+    temp.push_back(element);
+  }
+  vector = std::move(temp);
+  return in;
+};
+
+//// ��������������� ������� (��������� ���������� ����� ��� ������������ ��):
+// template class Vector<double>;
+// template std::ostream& operator<< (std::ostream& out, const Vector<double>&
+// v1); template std::istream& operator>> (std::istream& in, Vector<double>&
+// v1); template void shuffle(Vector<double>&); template void
+// quick_sort(Vector<double>&);

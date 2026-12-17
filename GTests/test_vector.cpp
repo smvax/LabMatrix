@@ -1,5 +1,4 @@
 #include "pch.h"
-
 #include "vector.h"
 
 TEST(ClassVector, can_create_with_default_constructor) {
@@ -131,22 +130,22 @@ TEST(ClassVector, can_set_back) {
     EXPECT_DOUBLE_EQ(V1.get_back(), 13);
 }
 
-TEST(ClassVector, throw_when_try_get_front_in_empty_vector) {
+TEST(ClassVector, can_throw_when_try_get_front_in_empty_vector) {
     Vector<double> V1;
     ASSERT_THROW(V1.get_front(), std::logic_error);
 }
 
-TEST(ClassVector, throw_when_try_get_back_in_empty_vector) {
+TEST(ClassVector, can_throw_when_try_get_back_in_empty_vector) {
     Vector<double> V1;
     ASSERT_THROW(V1.get_back(), std::logic_error);
 }
 
-TEST(ClassVector, throw_when_try_set_front_in_empty_vector) {
+TEST(ClassVector, can_throw_when_try_set_front_in_empty_vector) {
     Vector<double> V1;
     ASSERT_THROW(V1.front_ref() = 1, std::logic_error);
 }
 
-TEST(ClassVector, throw_when_try_set_back_in_empty_vector) {
+TEST(ClassVector, can_throw_when_try_set_back_in_empty_vector) {
     Vector<double> V1;
     ASSERT_THROW(V1.back_ref() = 1, std::logic_error);
 }
@@ -386,7 +385,7 @@ TEST(ClassVector, can_insert_many_to_front) {
     EXPECT_EQ(15, vec.get_capacity());
 }
 
-TEST(ClassVector, throw_when_try_insert_with_wrong_position) {
+TEST(ClassVector, can_throw_when_try_insert_with_wrong_position) {
     Vector<double> vec({ 1,2,3,4,5 });
     EXPECT_THROW(vec.insert(99, 10), std::out_of_range);
     EXPECT_THROW(vec.insert_many(nullptr, 3, 10), std::out_of_range);
@@ -436,12 +435,12 @@ TEST(ClassVector, can_pop_front_many_with_reallocation) {
     EXPECT_EQ(15, vec.get_capacity());
 }
 
-TEST(ClassVector, throw_when_try_pop_front_from_empty_vector) {
+TEST(ClassVector, can_throw_when_try_pop_front_from_empty_vector) {
     Vector<double> vec;
     EXPECT_THROW(vec.pop_front(), std::logic_error);
 }
 
-TEST(ClassVector, throw_when_try_pop_front_many_from_empty_vector) {
+TEST(ClassVector, can_throw_when_try_pop_front_many_from_empty_vector) {
     Vector<double> vec;
     EXPECT_THROW(vec.pop_front_many(3), std::logic_error);
 }
@@ -490,12 +489,12 @@ TEST(ClassVector, can_pop_back_many_with_reallocation) {
     EXPECT_EQ(15, vec.get_capacity());
 }
 
-TEST(ClassVector, throw_when_try_pop_back_from_empty_vector) {
+TEST(ClassVector, can_throw_when_try_pop_back_from_empty_vector) {
     Vector<double> vec;
     EXPECT_THROW(vec.pop_back(), std::logic_error);
 }
 
-TEST(ClassVector, throw_when_try_pop_back_many_from_empty_vector) {
+TEST(ClassVector, can_throw_when_try_pop_back_many_from_empty_vector) {
     Vector<double> vec;
     EXPECT_THROW(vec.pop_back_many(3), std::logic_error);
 }
@@ -622,28 +621,28 @@ TEST(ClassVector, can_erase_many_with_reallocation) {
     EXPECT_EQ(15, vec.get_capacity());
 }
 
-TEST(ClassVector, throw_when_try_erase_from_empty_vector) {
+TEST(ClassVector, can_throw_when_try_erase_from_empty_vector) {
     Vector<double> vec;
     EXPECT_THROW(vec.erase(0), std::logic_error);
 }
 
-TEST(ClassVector, throw_when_try_erase_many_from_empty_vector) {
+TEST(ClassVector, can_throw_when_try_erase_many_from_empty_vector) {
     Vector<double> vec;
     EXPECT_THROW(vec.erase_many(0, 3), std::logic_error);
 }
 
-TEST(ClassVector, throw_when_try_erase_with_wrong_position) {
+TEST(ClassVector, can_throw_when_try_erase_with_wrong_position) {
     Vector<double> vec({ 1,2,3,4,5 });
     EXPECT_THROW(vec.erase(10), std::out_of_range);
 }
 
-TEST(ClassVector, throw_when_try_erase_many_with_wrong_count) {
+TEST(ClassVector, can_throw_when_try_erase_many_with_wrong_count) {
     Vector<double> vec({ 1,2,3,4,5 });
     EXPECT_THROW(vec.erase_many(10, 2), std::logic_error);
     EXPECT_THROW(vec.erase_many(2, 10), std::logic_error);
 }
 
-TEST(ClassVector, combination_push_pop_insert_erase) {
+TEST(ClassVector, can_do_combination_push_pop_insert_erase) {
     Vector<double> vec({ 3, 44, 5, 7, 8 });
 
     std::stringstream out;
@@ -754,4 +753,64 @@ TEST(ClassVector, can_move_assigment) {
     for (size_t i = 0; i < vec_2.get_size(); i++) {
         EXPECT_DOUBLE_EQ(vec_2[i], i + 1);
     }
+}
+
+TEST(ClassVector, can_do_standard_shrink) {
+    Vector<double> v;
+    v.push_back(1.0);
+    v.push_back(2.0);
+    v.push_back(3.0);
+
+    size_t expected_bytes_before = v.get_capacity() * sizeof(double);
+    EXPECT_TRUE(expected_bytes_before >= 3 * sizeof(double));
+
+    v.shrink_to_fit();
+
+    size_t actual_bytes = v.get_capacity() * sizeof(double);
+    size_t expected_bytes_after = v.get_capacity() * sizeof(double);
+
+    EXPECT_EQ(actual_bytes, expected_bytes_after);
+    EXPECT_EQ(actual_bytes, 3 * sizeof(double));
+
+    EXPECT_EQ(v.get_capacity(), v.get_size());
+    EXPECT_DOUBLE_EQ(v[0], 1.0);
+    EXPECT_DOUBLE_EQ(v[1], 2.0);
+    EXPECT_DOUBLE_EQ(v[2], 3.0);
+}
+
+TEST(ClassVector, can_shrink_empty_vector) {
+    Vector<double> v;
+
+    EXPECT_NO_THROW(v.shrink_to_fit());
+
+    size_t actual_bytes = v.get_capacity() * sizeof(double);
+
+    EXPECT_EQ(v.get_size(), 0);
+    EXPECT_TRUE(actual_bytes > 0);
+}
+
+TEST(ClassVector, can_shrink_shifted_ring_buffer) {
+    Vector<double> v;
+
+    v.push_back(1.0);
+    v.push_back(2.0);
+    v.push_back(3.0);
+    v.push_front(4.0);
+    v.pop_back();
+
+    EXPECT_TRUE(v.get_front_idx() != 0);
+    size_t old_size = v.get_size();
+
+    v.shrink_to_fit();
+
+    size_t actual_bytes = v.get_capacity() * sizeof(double);
+    size_t expected_bytes = old_size * sizeof(double);
+
+    EXPECT_EQ(actual_bytes, expected_bytes);
+    EXPECT_EQ(v.get_front_idx(), 0);
+    EXPECT_EQ(v.get_back_idx(), v.get_size() - 1);
+
+    EXPECT_DOUBLE_EQ(v[0], 4.0);
+    EXPECT_DOUBLE_EQ(v[1], 1.0);
+    EXPECT_DOUBLE_EQ(v[2], 2.0);
 }
